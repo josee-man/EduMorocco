@@ -160,7 +160,13 @@ export class MemStorage implements IStorage {
 
   async createUniversity(insertUniversity: InsertUniversity): Promise<University> {
     const id = randomUUID();
-    const university: University = { ...insertUniversity, id, createdAt: new Date() };
+    const university: University = { 
+      ...insertUniversity, 
+      id, 
+      createdAt: new Date(),
+      nameAr: insertUniversity.nameAr ?? null,
+      nameFr: insertUniversity.nameFr ?? null
+    };
     this.universities.set(id, university);
     return university;
   }
@@ -206,7 +212,16 @@ export class MemStorage implements IStorage {
 
   async createCourse(insertCourse: InsertCourse): Promise<Course> {
     const id = randomUUID();
-    const course: Course = { ...insertCourse, id, createdAt: new Date() };
+    const course: Course = { 
+      ...insertCourse, 
+      id, 
+      createdAt: new Date(),
+      semester: insertCourse.semester ?? null,
+      universityId: insertCourse.universityId ?? null,
+      titleFr: insertCourse.titleFr ?? null,
+      descriptionFr: insertCourse.descriptionFr ?? null,
+      materialCount: insertCourse.materialCount ?? 0
+    };
     this.courses.set(id, course);
     return course;
   }
@@ -221,7 +236,15 @@ export class MemStorage implements IStorage {
 
   async createMaterial(insertMaterial: InsertMaterial): Promise<Material> {
     const id = randomUUID();
-    const material: Material = { ...insertMaterial, id, createdAt: new Date() };
+    const material: Material = { 
+      ...insertMaterial, 
+      id, 
+      createdAt: new Date(),
+      url: insertMaterial.url ?? null,
+      titleFr: insertMaterial.titleFr ?? null,
+      courseId: insertMaterial.courseId ?? null,
+      downloadCount: insertMaterial.downloadCount ?? 0
+    };
     this.materials.set(id, material);
     return material;
   }
